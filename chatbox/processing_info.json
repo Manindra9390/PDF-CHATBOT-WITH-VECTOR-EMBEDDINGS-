@@ -1,0 +1,13 @@
+{
+  "total_files": 6,
+  "total_chunks": 544,
+  "files_processed": [
+    "Breast cancer 6.pdf",
+    "Breast Cancer Treatment1.pdf",
+    "Breast cancer2.pdf",
+    "Breast_Cancer_Detailed_Overview3.pdf",
+    "breest cancer6 research 5.pdf",
+    "Risk and pprevetions of breast cancer4.pdf"
+  ],
+  "embedding_model": "all-MiniLM-L6-v2"
+}

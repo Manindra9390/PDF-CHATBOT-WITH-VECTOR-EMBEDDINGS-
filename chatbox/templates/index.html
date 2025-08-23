@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-robot"></i> PDF Chatbot</h4>
+                    <p class="text-muted">Powered by Google Gemini + Vector Search</p>
+                </div>
+                <div class="sidebar-content">
+                    <div class="chat-info">
+                        <h6>Document Features</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> PDF document processing</li>
+                            <li><i class="fas fa-check text-success"></i> Vector-based search</li>
+                            <li><i class="fas fa-check text-success"></i> Context-aware responses</li>
+                            <li><i class="fas fa-check text-success"></i> Persistent knowledge base</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Vector Database Status -->
+                    <div class="mt-4">
+                        <h6>Document Status</h6>
+                        <div id="vectorStatus" class="alert alert-info">
+                            <i class="fas fa-spinner fa-spin"></i> Checking document status...
+                        </div>
+                        <div id="documentInfo" style="display: none;">
+                            <small class="text-muted">
+                                <div id="docCount"></div>
+                                <div id="chunkCount"></div>
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-outline-secondary btn-sm w-100" onclick="clearChat()">
+                            <i class="fas fa-trash"></i> Clear Chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="col-md-9 main-chat">
+                <div class="chat-container">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar ai-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h5 class="mb-0">PDF Document Assistant</h5>
+                                <small class="text-muted">
+                                    <span id="status-indicator" class="status-online">
+                                        <i class="fas fa-circle"></i> Online
+                                    </span>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Welcome message -->
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <div class="message-text">
+                                    Hello! I'm your PDF Document Assistant. I can answer questions based on the documents you've uploaded to the documents/ folder. Ask me anything about your PDFs!
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="input-group">
+                            <input type="text" 
+                                   class="form-control chat-input" 
+                                   id="messageInput" 
+                                   placeholder="Ask about your PDF documents..."
+                                   onkeypress="handleKeyPress(event)">
+                            <button class="btn btn-primary send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="typing-text">AI is searching documents...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html> 
